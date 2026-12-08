@@ -141,12 +141,12 @@ python docs/build_report.py
 ## 제출 체크리스트
 
 - [x] 과제 지정명 `JavaTermProject`로 public 저장소 생성 확인
-- [ ] 최종 프로젝트·PDF·SQL의 원격 업로드 확인
+- [x] 최종 프로젝트·PDF·SQL의 원격 업로드 확인
 - [x] 표지의 제목·저장소 주소·과목명·담당교수명·학과·학년·학번·성명 확인
 - [x] 9쪽 PDF의 E-R Diagram과 주요 실행 화면 확인
 - [x] Oracle에서 스키마 생성·데이터 입력·JDBC CRUD 확인
 - [x] **SQL Developer 26.2.0의 내보내기 기능**으로 `sql/export/DB_export.sql` 생성
 - [x] 원본에서 파생한 `DB_restore.sql`을 빈 Oracle 스키마에 실행해 복원 확인
-- [ ] PDF와 내보내기 SQL을 포함해 `★ 기말과제제출 ★`로 커밋·push
+- [x] PDF와 내보내기 SQL을 포함해 `★ 기말과제제출 ★`로 커밋·push
 
 직접 작성한 `01_schema_oracle.sql`과 `02_seed_oracle.sql`은 초기화용 파일입니다. 이 파일만으로는 과제의 **SQL Developer SQL Export** 요구를 수행했다고 볼 수 없습니다. 이 프로젝트는 실제 SQL Developer Export 원본인 [`DB_export.sql`](sql/export/DB_export.sql)을 포함합니다. 원본에 있는 계정 접두사와 중복 인덱스 생성문 등을 조정한 [`DB_restore.sql`](sql/export/DB_restore.sql)도 제공하며, 빈 스키마 복원을 검증했습니다. 재현 절차와 두 파일의 차이는 [SQL Developer 가이드](docs/sql-developer-export.md)를 참고하세요.
