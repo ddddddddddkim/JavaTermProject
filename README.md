@@ -108,7 +108,7 @@ JavaTermProject/
 ├── sql/                          Oracle 생성·샘플 스크립트
 │   └── export/                   실제 SQL Developer 원본·복원용 SQL
 └── docs/
-    ├── 보고서_김동현.pdf           PDF 보고서
+    ├── NCS_JAVA_기초_2601110282김동현_기말고사과제.pdf           PDF 보고서
     ├── report.html               보고서 원본
     ├── build_report.py           PDF 생성 스크립트
     ├── erd.svg                   E-R Diagram

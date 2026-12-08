@@ -46,7 +46,7 @@ SQL 파일의 헤더만 임의로 만들어 “SQL Developer에서 내보낸 파
 PDF와 실제 내보내기 파일을 최종 확인한 후 실행합니다.
 
 ```bash
-git add docs/보고서_김동현.pdf sql/export/DB_export.sql sql/export/DB_restore.sql
+git add docs/NCS_JAVA_기초_2601110282김동현_기말고사과제.pdf sql/export/DB_export.sql sql/export/DB_restore.sql
 git commit -m '★ 기말과제제출 ★'
 git push
 ```

@@ -27,7 +27,7 @@ def main() -> None:
     options = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
     if browser_path:
         options["executable_path"] = browser_path
-    output = docs / "보고서_김동현.pdf"
+    output = docs / "NCS_JAVA_기초_2601110282김동현_기말고사과제.pdf"
     class QuietHandler(SimpleHTTPRequestHandler):
         def log_message(self, format, *args):
             pass
