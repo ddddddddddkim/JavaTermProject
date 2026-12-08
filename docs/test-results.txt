@@ -1,0 +1,22 @@
+Maven Surefire reports — H2 + real Oracle verification
+
+-------------------------------------------------------------------------------
+Test set: kr.ac.club.service.ClubServiceTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in kr.ac.club.service.ClubServiceTest
+
+-------------------------------------------------------------------------------
+Test set: kr.ac.club.service.OracleSmokeTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.945 s -- in kr.ac.club.service.OracleSmokeTest
+
+
+Additional verification against restored Oracle schema CLUB_RESTORE:
+RUN_ORACLE_TESTS=true mvn -Dtest=OracleSmokeTest test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS
+Packaged JAR --check-db: members 4 / equipment 6 / active rentals 2 / overdue rentals 1
+
+Independent H2 file persistence check (/tmp):
+Packaged JAR --check-db, first process: members 4 / equipment 6 / active rentals 2 / overdue rentals 1
+H2 JDBC Shell: INSERT test member — Update count: 1
+Packaged JAR --check-db, new process: members 5 / equipment 6 / active rentals 2 / overdue rentals 1

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc">
+  <title id="title">동아리 비품 대여 관리 시스템 E-R Diagram</title>
+  <desc id="desc">CLUB_MEMBER와 EQUIPMENT가 각각 RENTAL과 일대다 관계를 맺는다. 대여의 회원 및 비품 외래키는 필수이다.</desc>
+  <defs><style>
+    text{font-family:'Noto Sans CJK KR','Malgun Gothic',sans-serif;fill:#172b43} .title{font-size:21px;font-weight:700;fill:#fff} .sub{font-size:13px;fill:#a5dbd2} .field{font-size:16px} .key{font-size:13px;font-weight:700;fill:#087f71} .type{font-size:12px;fill:#718094} .relation{font-size:15px;font-weight:700;fill:#087f71} .small{font-size:13px;fill:#526579}
+  </style></defs>
+  <rect width="1000" height="660" rx="18" fill="#f5f8fb"/>
+  <path d="M265 262 V300 H430 V338" fill="none" stroke="#188d80" stroke-width="2.5"/>
+  <path d="M735 285 V310 H570 V338" fill="none" stroke="#188d80" stroke-width="2.5"/>
+  <path d="M253 276 H277 M253 282 H277 M723 294 H747 M723 300 H747" stroke="#188d80" stroke-width="2.5"/>
+  <circle cx="430" cy="319" r="4" fill="#f5f8fb" stroke="#188d80" stroke-width="2"/>
+  <path d="M430 325 L420 338 M430 325 V338 M430 325 L440 338" fill="none" stroke="#188d80" stroke-width="2"/>
+  <circle cx="570" cy="319" r="4" fill="#f5f8fb" stroke="#188d80" stroke-width="2"/>
+  <path d="M570 325 L560 338 M570 325 V338 M570 325 L580 338" fill="none" stroke="#188d80" stroke-width="2"/>
+  <text x="286" y="286" class="relation">1</text><text x="393" y="332" class="relation">0..N</text>
+  <text x="757" y="305" class="relation">1</text><text x="584" y="333" class="relation">0..N</text>
+  <g transform="translate(60 30)">
+    <rect width="410" height="232" rx="12" fill="white" stroke="#ccd8e2"/>
+    <path d="M12 0 H398 Q410 0 410 12 V62 H0 V12 Q0 0 12 0" fill="#172b43"/>
+    <text x="20" y="28" class="title">CLUB_MEMBER</text><text x="20" y="48" class="sub">회원 · 대여자 정보</text>
+    <text x="20" y="90" class="key">PK</text><text x="62" y="90" class="field">MEMBER_ID</text><text x="285" y="90" class="type">NUMBER(19)</text>
+    <text x="20" y="119" class="key">UQ</text><text x="62" y="119" class="field">STUDENT_NO</text><text x="285" y="119" class="type">VARCHAR2(20)</text>
+    <text x="62" y="148" class="field">NAME</text><text x="285" y="148" class="type">VARCHAR2(50)</text>
+    <text x="62" y="177" class="field">DEPARTMENT</text><text x="285" y="177" class="type">VARCHAR2(80)</text>
+    <text x="62" y="206" class="field">PHONE</text><text x="285" y="206" class="type">VARCHAR2(20)</text>
+  </g>
+  <g transform="translate(530 30)">
+    <rect width="410" height="255" rx="12" fill="white" stroke="#ccd8e2"/>
+    <path d="M12 0 H398 Q410 0 410 12 V62 H0 V12 Q0 0 12 0" fill="#172b43"/>
+    <text x="20" y="28" class="title">EQUIPMENT</text><text x="20" y="48" class="sub">비품 · 개별 자산 정보</text>
+    <text x="20" y="90" class="key">PK</text><text x="62" y="90" class="field">EQUIPMENT_ID</text><text x="285" y="90" class="type">NUMBER(19)</text>
+    <text x="20" y="119" class="key">UQ</text><text x="62" y="119" class="field">ASSET_CODE</text><text x="285" y="119" class="type">VARCHAR2(30)</text>
+    <text x="62" y="148" class="field">NAME</text><text x="285" y="148" class="type">VARCHAR2(100)</text>
+    <text x="62" y="177" class="field">CATEGORY</text><text x="285" y="177" class="type">VARCHAR2(50)</text>
+    <text x="62" y="206" class="field">LOCATION</text><text x="285" y="206" class="type">VARCHAR2(100)</text>
+    <text x="62" y="235" class="field">USABLE</text><text x="285" y="235" class="type">NUMBER(1), 0/1</text>
+  </g>
+  <g transform="translate(265 338)">
+    <rect width="470" height="280" rx="12" fill="white" stroke="#ccd8e2"/>
+    <path d="M12 0 H458 Q470 0 470 12 V62 H0 V12 Q0 0 12 0" fill="#087f71"/>
+    <text x="20" y="28" class="title">RENTAL</text><text x="20" y="48" class="sub">대여 이력 · 회원과 비품을 연결</text>
+    <text x="20" y="89" class="key">PK</text><text x="62" y="89" class="field">RENTAL_ID</text><text x="335" y="89" class="type">NUMBER(19)</text>
+    <text x="20" y="115" class="key">FK</text><text x="62" y="115" class="field">MEMBER_ID</text><text x="335" y="115" class="type">NUMBER(19)</text>
+    <text x="20" y="141" class="key">FK</text><text x="62" y="141" class="field">EQUIPMENT_ID</text><text x="335" y="141" class="type">NUMBER(19)</text>
+    <text x="62" y="167" class="field">RENTED_ON</text><text x="335" y="167" class="type">DATE</text>
+    <text x="62" y="193" class="field">DUE_ON</text><text x="335" y="193" class="type">DATE</text>
+    <text x="62" y="219" class="field">RETURNED_ON</text><text x="335" y="219" class="type">DATE, NULL 허용</text>
+    <text x="62" y="245" class="field">NOTE</text><text x="335" y="245" class="type">VARCHAR2(500)</text>
+  </g>
+  <text x="60" y="643" class="small">PK = 기본키 · FK = 외래키 · UQ = 유일키 · 회원/비품 1개당 대여 이력은 0개 이상</text>
+</svg>

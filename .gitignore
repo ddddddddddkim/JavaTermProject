@@ -1,0 +1,16 @@
+target/
+DB.jar
+data/
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+__pycache__/
+.DS_Store
+Thumbs.db
