@@ -1,19 +1,40 @@
-# SQL Developer 내보내기 파일 위치
+# SQL Developer 내보내기와 복원 결과
 
-**현재 이 폴더에는 SQL Developer로 실제 내보낸 SQL 파일이 없습니다.**
-상위 폴더의 `01_schema_oracle.sql`, `02_seed_oracle.sql`은 개발용으로 직접 작성한 SQL이며,
-과제에서 요구하는 SQL Developer 내보내기 절차를 대신했다고 표시하면 안 됩니다.
+제출 저장소: **https://github.com/ddddddddddkim/JavaTermProject**
 
-1. SQL Developer에서 프로젝트용 Oracle 사용자로 접속합니다.
-2. 최초 구성 시 `01_schema_oracle.sql`, `02_seed_oracle.sql`을 순서대로 F5로 실행합니다.
-3. Java 프로젝트를 Oracle 모드로 연결하고 CRUD와 대여·반납을 확인합니다.
-4. **도구(Tools) → 데이터베이스 익스포트(Database Export)**를 엽니다. 버전에 따라 메뉴 표현은 다를 수 있습니다.
-5. 해당 연결을 선택하고 **DDL 내보내기**, **데이터 내보내기**, 데이터 형식 **INSERT**, 인코딩 **UTF-8**을 설정합니다.
-6. `CLUB_MEMBER`, `EQUIPMENT`, `RENTAL` 테이블과 `MEMBER_SEQ`, `EQUIPMENT_SEQ`, `RENTAL_SEQ` 시퀀스를 선택합니다.
-   PK·FK·CHECK 제약조건 및 인덱스가 포함되는지도 확인합니다.
-7. 내보내기 파일을 이 폴더의 `JavaTermProject_export.sql`로 저장합니다.
-8. 새 시험용 스키마에서 재실행해 회원·비품·대여 건수와 제약조건, 다음 시퀀스 값이 기존 PK와 충돌하지 않는지 확인합니다.
-   데이터 복원 순서는 회원 → 비품 → 대여입니다. 필요하면 FK 생성은 데이터 INSERT 뒤에 배치합니다.
-9. 파일에 계정 비밀번호·접속 문자열·불필요한 실제 개인정보가 없는지 확인하고 Git에 추가합니다.
+이 폴더에는 SQL Developer **26.2.0 GUI Export**로 실제 생성한 원본과 별도 복원용 파생본이 있습니다.
 
-실제 내보내기를 수행한 뒤 이 문서의 완료 상태와 보고서의 검증 상태를 갱신하세요.
+| 파일 | 용도 |
+|---|---|
+| `DB_export.sql` | SQL Developer의 실제 내보내기 원본. 생성 내용은 수정하지 않고 보관했습니다. |
+| `DB_restore.sql` | 다른 빈 Oracle 스키마에 실행하기 위한 복원용 파생본. 실제 복원을 검증했습니다. |
+
+## 내보낸 내용
+
+- 테이블: `CLUB_MEMBER`, `EQUIPMENT`, `RENTAL`
+- 시퀀스: `MEMBER_SEQ`, `EQUIPMENT_SEQ`, `RENTAL_SEQ`
+- 기본키·외래키·UNIQUE·CHECK 제약, 인덱스, INSERT 형식의 데이터
+
+실제 생성 결과를 SQL Developer에서 연 화면은 [`docs/screenshots/05_sql_export.png`](../../docs/screenshots/05_sql_export.png)에 보관했습니다. 상세 내보내기 절차는 [SQL Developer 가이드](../../docs/sql-developer-export.md)를 참고합니다.
+
+## 원본과 복원용 파생본의 차이
+
+`DB_restore.sql`에는 다음 조정만 적용했습니다.
+
+1. `CLUB_APP` 스키마 접두사를 제거해 현재 접속한 빈 스키마에 복원합니다.
+2. 영문 월명 DEC/NOV를 해석하도록 `NLS_DATE_LANGUAGE=AMERICAN`을 설정합니다.
+3. 원본에서 동일하게 두 번 출력된 인덱스 생성문 8개의 두 번째 실행을 생략합니다.
+4. SQL 오류 시 중단과 마지막 COMMIT을 추가합니다.
+
+원본 해시와 변환 내용은 `DB_restore.sql` 헤더에 기록되어 있습니다. `DB_export.sql` 자체는 변경하지 않았습니다.
+
+## 복원 검증
+
+Oracle AI Database 26ai Free의 별도 빈 `CLUB_RESTORE` 스키마에 복원용 SQL을 실행했습니다.
+
+- 회원 **4행**, 비품 **6행**, 대여 **3행**과 날짜 값 확인
+- 제약조건 **22개 ENABLED**, 인덱스 **8개 VALID** 확인
+- 세 시퀀스의 다음 값 **21**이 각 최대 ID **4 / 6 / 3**보다 큼을 확인
+- 복원된 스키마에서 실제 JDBC CRUD·대여·반납 테스트 **1개 통과**
+
+재실행할 때는 테이블·시퀀스가 없는 전용 스키마에 접속하고 `DB_restore.sql`을 F5로 실행합니다. 기존 운영 데이터를 가진 스키마에 반복 실행하지 않습니다. 상위 폴더의 `01_schema_oracle.sql`, `02_seed_oracle.sql`은 직접 작성한 초기화 스크립트이며 이 내보내기 원본과 구분합니다.

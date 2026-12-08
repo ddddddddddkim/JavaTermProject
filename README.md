@@ -1,21 +1,19 @@
-# DB · 동아리 비품 대여 관리 시스템
+# JavaTermProject · 동아리 비품 대여 관리 시스템
 
 Java Swing과 JDBC로 구현한 기말 프로젝트입니다. 회원과 비품의 등록·조회·수정·삭제, 비품 대여·반납과 대여 이력 관리를 제공합니다.
 
 - **작성자:** 인공지능소프트웨어 1학년 김동현 · 2601110282
 - **과목:** JDBC Programming을 활용한 프로젝트 · **담당교수:** 민경주
-- **저장소:** https://github.com/ddddddddddkim/DB
+- **저장소:** https://github.com/ddddddddddkim/JavaTermProject
 - **제출 기한:** 2026년 12월 10일 23:59 이전, 한국 시간
-
-> 과제 안내의 저장소 지정명은 `JavaTermProject`입니다. 이 저장소는 작성자의 별도 요청에 따라 `DB`라는 이름을 사용합니다. 제출 시 저장소 이름 조건 충족 여부를 확인해야 합니다.
 
 ## 빠른 실행
 
 **JDK 17 이상**과 **Maven 3.9 이상**을 설치합니다. Java Swing 화면을 표시할 수 있는 Windows, macOS 또는 Linux 데스크톱 환경이 필요합니다.
 
 ```bash
-git clone https://github.com/ddddddddddkim/DB.git
-cd DB
+git clone https://github.com/ddddddddddkim/JavaTermProject.git
+cd JavaTermProject
 mvn clean verify
 java -Dfile.encoding=UTF-8 -jar target/DB-1.0.0.jar
 ```
@@ -96,7 +94,7 @@ Windows PowerShell에서는 `$env:DB_MODE = 'oracle'` 형식으로 환경변수�
 ## 프로젝트 구조
 
 ```text
-DB/
+JavaTermProject/
 ├── pom.xml                       Maven 및 JDBC/UI 의존성
 ├── run.sh / run.bat               실행 스크립트
 ├── src/main/java/kr/ac/club/
@@ -142,8 +140,8 @@ python docs/build_report.py
 
 ## 제출 체크리스트
 
-- [ ] 저장소 `DB`의 public 공유 및 원격 업로드 확인
-- [ ] 과제 지정 저장소명 `JavaTermProject`와 실제 `DB`의 차이 확인
+- [x] 과제 지정명 `JavaTermProject`로 public 저장소 생성 확인
+- [ ] 최종 프로젝트·PDF·SQL의 원격 업로드 확인
 - [x] 표지의 제목·저장소 주소·과목명·담당교수명·학과·학년·학번·성명 확인
 - [x] 9쪽 PDF의 E-R Diagram과 주요 실행 화면 확인
 - [x] Oracle에서 스키마 생성·데이터 입력·JDBC CRUD 확인

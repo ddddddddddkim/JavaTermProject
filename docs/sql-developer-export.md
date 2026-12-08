@@ -51,4 +51,4 @@ git commit -m '★ 기말과제제출 ★'
 git push
 ```
 
-GitHub에서 PDF와 SQL 파일이 보이는지, 저장소가 **Public**인지 확인합니다. 과제 안내상 저장소명은 `JavaTermProject`이며 현재 프로젝트의 요청 이름은 `DB`입니다.
+GitHub에서 PDF와 SQL 파일이 보이는지, 저장소가 **Public**인지 확인합니다. 제출 저장소는 과제 안내의 지정명과 같은 `JavaTermProject`입니다.
